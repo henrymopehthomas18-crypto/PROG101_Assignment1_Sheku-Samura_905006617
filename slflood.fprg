@@ -1,0 +1,162 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="classifyRainfall"/>
+        <attribute name="authors" value="user"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 10:00:17 PM"/>
+        <attribute name="created" value="dXNlcjtERVNLVE9QLUI1UzMyVlQ7MjAyNi0xMi0xMjswNzo1NjozNSBQTTsyNzg5"/>
+        <attribute name="edited" value="dXNlcjtERVNLVE9QLUI1UzMyVlQ7MjAyNi0xMi0xMjsxMDowMDoxNyBQTTs2OzI4ODU="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="isSaturated" type="Boolean" array="False" size=""/>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <declare name="total, processedCount" type="Integer" array="False" size=""/>
+            <assign variable="processedCount" expression="0"/>
+            <output expression="&quot;How many communities?&quot;" newline="True"/>
+            <input variable="total"/>
+            <declare name="rain, river" type="Real" array="False" size=""/>
+            <declare name="valid" type="Boolean" array="False" size=""/>
+            <while expression="processedCount &lt; total">
+                <do expression="not valid">
+                    <output expression="&quot;enter rain and river:&quot;" newline="True"/>
+                    <input variable="rain"/>
+                    <input variable="river"/>
+                    <assign variable="valid" expression="validateReading(rain, river)"/>
+                    <if expression="not valid">
+                        <then>
+                            <output expression="&quot;invalid reading, re-enter&quot;" newline="True"/>
+                        </then>
+                        <else/>
+                    </if>
+                </do>
+                <assign variable="processedCount" expression="processedCount + 1"/>
+                <output expression="&quot;reading accepted&quot;" newline="True"/>
+                <output expression="&quot;Is soil saturated? (true/false)&quot;" newline="True"/>
+                <input variable="isSaturated"/>
+                <assign variable="level" expression="calculateRisk(rain, river, isSaturated)"/>
+                <output expression="&quot;Risk level: &quot; &amp; level" newline="True"/>
+                <if expression="level &gt;= 1">
+                    <then>
+                        <output expression="&quot;send alert&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <output expression="&quot;No alert required&quot;" newline="True"/>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="calculateRisk" type="Integer" variable="level">
+        <parameters>
+            <parameter name="rain" type="Real" array="False"/>
+            <parameter name="river" type="Real" array="False"/>
+            <parameter name="isSaturated" type="Boolean" array="False"/>
+        </parameters>
+        <body>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <declare name="rainLevel" type="Integer" array="False" size=""/>
+            <declare name="riverLevel" type="Integer" array="False" size=""/>
+            <assign variable="rainLevel" expression="classifyRainfall(rain)"/>
+            <assign variable="riverLevel" expression="classifyRiver(river)"/>
+            <if expression="rainLevel &gt;= riverLevel">
+                <then>
+                    <assign variable="level" expression="rainLevel"/>
+                </then>
+                <else>
+                    <assign variable="level" expression="riverLevel"/>
+                </else>
+            </if>
+            <if expression="isSaturated and level &gt;= 1 and level &lt; 3">
+                <then>
+                    <assign variable="level" expression="level + 1"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="rainLevel &gt;= 2 and riverLevel &gt;=2">
+                <then>
+                    <assign variable="level" expression="3"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+    <function name="classifyRainfall" type="Integer" variable="level">
+        <parameters>
+            <parameter name="rain" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <if expression="rain &gt;= 120">
+                <then>
+                    <assign variable="level" expression="3"/>
+                </then>
+                <else>
+                    <if expression="rain &gt;= 80">
+                        <then>
+                            <assign variable="level" expression="2"/>
+                        </then>
+                        <else>
+                            <if expression="rain &gt;= 40">
+                                <then>
+                                    <assign variable="level" expression="1"/>
+                                </then>
+                                <else>
+                                    <assign variable="level" expression="0"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="classifyRiver" type="Integer" variable="level">
+        <parameters>
+            <parameter name="river" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <assign variable="level" expression="0"/>
+            <if expression="river &gt;= 95">
+                <then>
+                    <assign variable="level" expression="3"/>
+                </then>
+                <else>
+                    <if expression="river &gt;= 80">
+                        <then>
+                            <assign variable="level" expression="2"/>
+                        </then>
+                        <else>
+                            <if expression="river &gt;= 60">
+                                <then>
+                                    <assign variable="level" expression="1"/>
+                                </then>
+                                <else>
+                                    <if expression="river &gt;= 40">
+                                        <then/>
+                                        <else>
+                                            <assign variable="level" expression="0"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="validateReading" type="Boolean" variable="valid">
+        <parameters>
+            <parameter name="rain" type="Real" array="False"/>
+            <parameter name="river" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="valid" type="Boolean" array="False" size=""/>
+            <assign variable="valid" expression="rain &gt;= 0 and rain &lt;= 500 and river &gt;= 0 and rain &lt;= 150"/>
+        </body>
+    </function>
+</flowgorithm>

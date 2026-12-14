@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="classifyRainfall"/>
+        <attribute name="authors" value="user"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 08:23:54 PM"/>
+        <attribute name="created" value="dXNlcjtERVNLVE9QLUI1UzMyVlQ7MjAyNi0xMi0xMjswNzo1NjozNSBQTTsyNzg5"/>
+        <attribute name="edited" value="dXNlcjtERVNLVE9QLUI1UzMyVlQ7MjAyNi0xMi0xMjswODoyMzo1NCBQTTsyOzI4OTQ="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="rain" type="Real" array="False" size=""/>
+            <declare name="result" type="Integer" array="False" size=""/>
+            <output expression="&quot;enter rain (mm):&quot;" newline="True"/>
+            <input variable="rain"/>
+            <assign variable="result" expression="classifyRainfall(rain)"/>
+            <output expression="result" newline="True"/>
+        </body>
+    </function>
+    <function name="classifyRainfall" type="Integer" variable="level">
+        <parameters>
+            <parameter name="rain" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <if expression="rain &gt;= 120">
+                <then>
+                    <assign variable="level" expression="3"/>
+                </then>
+                <else>
+                    <if expression="rain &gt;= 80">
+                        <then>
+                            <assign variable="level" expression="2"/>
+                        </then>
+                        <else>
+                            <if expression="rain &gt;= 40">
+                                <then>
+                                    <assign variable="level" expression="1"/>
+                                </then>
+                                <else>
+                                    <assign variable="level" expression="0"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="classifyRiver" type="Integer" variable="level">
+        <parameters>
+            <parameter name="river" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="level" type="Integer" array="False" size=""/>
+            <if expression="river &gt;= 95">
+                <then>
+                    <assign variable="level" expression="3"/>
+                </then>
+                <else>
+                    <if expression="river &gt;= 80">
+                        <then>
+                            <assign variable="level" expression="2"/>
+                        </then>
+                        <else>
+                            <if expression="river &gt;= 60">
+                                <then>
+                                    <assign variable="level" expression="0"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
